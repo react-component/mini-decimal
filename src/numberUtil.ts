@@ -56,7 +56,7 @@ export function trimNumber(numStr: string) {
 export function isE(number: string | number) {
   const str = String(number);
 
-  return !Number.isNaN(Number(str)) && str.includes('e');
+  return !Number.isNaN(Number(str)) && str.toLowerCase().includes('e');
 }
 
 type ParsedScientificNotation = {

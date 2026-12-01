@@ -4,7 +4,7 @@ import getMiniDecimal, {
   toFixed,
 } from '../src/MiniDecimal';
 import type { DecimalClass, ValueType } from '../src/MiniDecimal';
-import { num2str } from '../src/numberUtil';
+import { getNumberPrecision, isE, num2str } from '../src/numberUtil';
 
 jest.mock('../src/supportUtil');
 const { supportBigInt } = require('../src/supportUtil');
@@ -68,6 +68,14 @@ describe('InputNumber.Util', () => {
         expect(getDecimal('1e-307').toString()).toEqual(
           mockSupportBigInt === false ? '1e-307' : tinyScientificValue,
         );
+      });
+
+      it('parses uppercase scientific notation', () => {
+        expect(getDecimal('1E-5').toString()).toEqual('0.00001');
+        expect(getDecimal('-1E-19').toString()).toEqual(
+          '-0.0000000000000000001',
+        );
+        expect(getDecimal('1.5E3').toString()).toEqual('1500');
       });
 
       it('invalidate', () => {
@@ -154,6 +162,14 @@ describe('InputNumber.Util', () => {
       expect(num2str(-1.23e-20)).toEqual(`-0.${'0'.repeat(19)}123`);
       expect(num2str(1.23e1)).toEqual('12.3');
       expect(num2str(1.23e5)).toEqual('123000');
+    });
+
+    it('handles uppercase E in isE and getNumberPrecision', () => {
+      expect(isE('1E-5')).toBe(true);
+      expect(isE('1.5E+3')).toBe(true);
+      expect(getNumberPrecision('1E-5')).toEqual(5);
+      expect(getNumberPrecision('1.23E-2')).toEqual(4);
+      expect(getNumberPrecision('1.23E1')).toEqual(1);
     });
   });
 
