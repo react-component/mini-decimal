@@ -70,11 +70,12 @@ export default class NumberDecimal implements DecimalClass {
       return new NumberDecimal(Number.MIN_SAFE_INTEGER);
     }
 
-    const maxPrecision = Math.max(
-      getNumberPrecision(this.number),
-      getNumberPrecision(target),
+    const precision =
+      getNumberPrecision(this.number) + getNumberPrecision(target);
+    // Avoid rounding tiny products to zero beyond the toFixed limit.
+    return new NumberDecimal(
+      precision > 100 ? number : number.toFixed(precision),
     );
-    return new NumberDecimal(number.toFixed(maxPrecision));
   }
 
   isEmpty() {
