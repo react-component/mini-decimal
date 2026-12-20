@@ -49,7 +49,10 @@ export default class NumberDecimal implements DecimalClass {
       getNumberPrecision(this.number),
       getNumberPrecision(target),
     );
-    return new NumberDecimal(number.toFixed(maxPrecision));
+    // Avoid rounding tiny sums to zero beyond the toFixed limit.
+    return new NumberDecimal(
+      maxPrecision > 100 ? number : number.toFixed(maxPrecision),
+    );
   }
 
   multi(value: ValueType) {

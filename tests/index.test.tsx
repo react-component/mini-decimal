@@ -86,6 +86,12 @@ describe('MiniDecimal', () => {
 
     testSuite();
 
+    it('adds and compares values beyond the toFixed precision limit', () => {
+      const tiny = getMiniDecimal(1e-120);
+      expect(tiny.add(1e-120).toNumber()).toBe(2e-120);
+      expect(tiny.lessEquals(getMiniDecimal(0))).toBe(false);
+    });
+
     it('max safe integer', () => {
       expect(
         getMiniDecimal(Number.MAX_SAFE_INTEGER).add(Number.MAX_SAFE_INTEGER).toNumber(),
