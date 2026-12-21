@@ -136,7 +136,7 @@ function getScientificPrecision(parsed: ParsedScientificNotation) {
  * This may lose some precision if user really want 1e-9.
  */
 export function getNumberPrecision(number: string | number) {
-  const numStr: string = String(number);
+  const numStr: string = String(number).trim();
 
   if (isE(number)) {
     return getScientificPrecision(parseScientificNotation(numStr));
