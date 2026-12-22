@@ -70,6 +70,15 @@ describe('MiniDecimal', () => {
       supportBigInt.mockRestore();
     });
 
+    it('compares differences too small to represent as a Number', () => {
+      const one = getMiniDecimal('1');
+      const larger = getMiniDecimal(`1.${'0'.repeat(324)}1`);
+
+      expect(larger.lessEquals(one)).toBe(false);
+      expect(one.lessEquals(larger)).toBe(true);
+      expect(larger.lessEquals(larger)).toBe(true);
+    });
+
     testSuite();
   });
 
