@@ -35,7 +35,6 @@ export function toFixed(
     return '';
   }
   const { negativeStr, integerStr, decimalStr } = trimNumber(numStr);
-  const precisionDecimalStr = `${separatorStr}${decimalStr}`;
 
   const numberWithoutDecimal = `${negativeStr}${integerStr}`;
 
@@ -64,9 +63,9 @@ export function toFixed(
       .slice(0, precision)}`;
   }
 
-  if (precisionDecimalStr === '.0') {
+  if (decimalStr === '0') {
     return numberWithoutDecimal;
   }
 
-  return `${numberWithoutDecimal}${precisionDecimalStr}`;
+  return `${numberWithoutDecimal}${separatorStr}${decimalStr}`;
 }
