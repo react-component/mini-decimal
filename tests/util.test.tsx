@@ -178,6 +178,13 @@ describe('InputNumber.Util', () => {
       expect(toFixed('1.000', '.')).toEqual('1');
     });
 
+    it('omits a zero fraction with a custom separator unless precision is set', () => {
+      expect(toFixed('1.000', ',')).toEqual('1');
+      expect(toFixed('-2', ',')).toEqual('-2');
+      expect(toFixed('1.20', ',')).toEqual('1,2');
+      expect(toFixed('1', ',', 2)).toEqual('1,00');
+    });
+
     it('should return "" when input is ""', () => {
       expect(toFixed('', '.')).toEqual('');
     });
