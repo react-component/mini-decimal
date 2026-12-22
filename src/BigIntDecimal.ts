@@ -168,7 +168,16 @@ export default class BigIntDecimal implements DecimalClass {
   }
 
   lessEquals(target: DecimalClass) {
-    return this.add(target.negate().toString()).toNumber() <= 0;
+    const difference = this.add(target.negate().toString());
+    if (difference.isInvalidate()) {
+      return difference.toNumber() <= 0;
+    }
+
+    // A positive difference can underflow to zero when converted to Number.
+    return (
+      difference.negative ||
+      (difference.integer === BigInt(0) && difference.decimal === BigInt(0))
+    );
   }
 
   toNumber() {
